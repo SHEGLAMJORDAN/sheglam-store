@@ -1,0 +1,197 @@
+<span class="card-tag mono">${CATEGORIES.find(c=>c.key===p.category)?.label || ''}</span>
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="shade">${p.shade}</div>
+        <div class="price-row">
+          <span class="price">${p.price.toFixed(2)} د.أ</span>
+          <button class="add-btn" onclick="addToCart(${p.id})">أضيفي للسلة</button>
+        </div>
+      </div>
+    </div>
+  ).join('');
+}
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  openCart();
+}
+
+function changeQty(id, delta){
+  cart[id] = (cart[id] || 0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').textContent = count;
+
+  const body = document.getElementById('cartBody');
+  const ids = Object.keys(cart);
+  if(ids.length === 0){
+    body.innerHTML = '<div class="empty-msg">السلة فاضية — ضيفي منتج من الكتالوج</div>';
+  } else {
+    body.innerHTML = ids.map(id => {
+      const p = PRODUCTS.find(x => x.id == id);
+      const qty = cart[id];
+      return 
+        <div class="cart-line">
+          <div class="info">
+            <h4>${p.name}</h4>
+            <span class="mono">${p.price.toFixed(2)} د.أ × ${qty}</span>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${p.id}, -1)">−</button>
+            <span class="mono">${qty}</span>
+            <button onclick="changeQty(${p.id}, 1)">+</button>
+          </div>
+        </div>
+      ;
+    }).join('');
+  }
+
+  const subtotal = ids.reduce((sum, id) => {
+    const p = PRODUCTS.find(x => x.id == id);
+    return sum + p.price * cart[id];
+  }, 0);
+  document.getElementById('subtotal').textContent = subtotal.toFixed(2) + ' د.أ';
+  document.getElementById('checkoutBtn').disabled = ids.length === 0;
+}
+
+function openCart(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function checkout(){
+  const ids = Object.keys(cart);
+  if(ids.length === 0) return;
+  const payMethod = document.querySelector('input[name="pay"]:checked').value;
+  let msg = "أهلاً، بدي أعمل طلب من SHEGLAM:\n\n";
+  let total = 0;
+  ids.forEach(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    const qty = cart[id];
+    const lineTotal = p.price * qty;
+    total += lineTotal;
+    msg += • ${p.name} (${p.shade}) × ${qty} — ${lineTotal.toFixed(2)} د.أ\n;
+  });
+  msg += \nالإجمالي: ${total.toFixed(2)} د.أ;
+  msg += \nطريقة الدفع: ${payMethod};
+  msg += \n\nالاسم: \nالعنوان: ;
+
+  const url = https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+renderFilters();
+renderProducts();
+updateCartUI();
+</script>
+
+</body>
+</html><span class="card-tag mono">${CATEGORIES.find(c=>c.key===p.category)?.label || ''}</span>
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="shade">${p.shade}</div>
+        <div class="price-row">
+          <span class="price">${p.price.toFixed(2)} د.أ</span>
+          <button class="add-btn" onclick="addToCart(${p.id})">أضيفي للسلة</button>
+        </div>
+      </div>
+    </div>
+  ).join('');
+}
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  openCart();
+}
+
+function changeQty(id, delta){
+  cart[id] = (cart[id] || 0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').textContent = count;
+
+  const body = document.getElementById('cartBody');
+  const ids = Object.keys(cart);
+  if(ids.length === 0){
+    body.innerHTML = '<div class="empty-msg">السلة فاضية — ضيفي منتج من الكتالوج</div>';
+  } else {
+    body.innerHTML = ids.map(id => {
+      const p = PRODUCTS.find(x => x.id == id);
+      const qty = cart[id];
+      return 
+        <div class="cart-line">
+          <div class="info">
+            <h4>${p.name}</h4>
+            <span class="mono">${p.price.toFixed(2)} د.أ × ${qty}</span>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${p.id}, -1)">−</button>
+            <span class="mono">${qty}</span>
+            <button onclick="changeQty(${p.id}, 1)">+</button>
+          </div>
+        </div>
+      ;
+    }).join('');
+  }
+
+  const subtotal = ids.reduce((sum, id) => {
+    const p = PRODUCTS.find(x => x.id == id);
+    return sum + p.price * cart[id];
+  }, 0);
+  document.getElementById('subtotal').textContent = subtotal.toFixed(2) + ' د.أ';
+  document.getElementById('checkoutBtn').disabled = ids.length === 0;
+}
+
+function openCart(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function checkout(){
+  const ids = Object.keys(cart);
+  if(ids.length === 0) return;
+  const payMethod = document.querySelector('input[name="pay"]:checked').value;
+  let msg = "أهلاً، بدي أعمل طلب من SHEGLAM:\n\n";
+  let total = 0;
+  ids.forEach(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    const qty = cart[id];
+    const lineTotal = p.price * qty;
+    total += lineTotal;
+    msg += • ${p.name} (${p.shade}) × ${qty} — ${lineTotal.toFixed(2)} د.أ\n;
+  });
+  msg += \nالإجمالي: ${total.toFixed(2)} د.أ;
+  msg += \nطريقة الدفع: ${payMethod};
+  msg += \n\nالاسم: \nالعنوان: ;
+
+  const url = https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+renderFilters();
+renderProducts();
+updateCartUI();
+</script>
+
+</body>
+</html>
